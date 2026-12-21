@@ -173,9 +173,10 @@ def main():
         logging.warning(m.validation_message)
         logging.warning(m.context)
 
-    assert not validation_messages, (
-        "SPDX document validation failed. See above for details."
-    )
+    if validation_messages:
+        raise ValueError(
+            "SPDX document validation failed. See above for details."
+        )
 
     write_file(document, args.output)
     print(f"SPDX document generated: {args.output}")

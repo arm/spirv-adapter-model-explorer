@@ -545,7 +545,8 @@ def _data_graph_constant_node(
     | None = None,
 ) -> gb.GraphNode:
     graph_constant_index = _graph_constant_index(definition)
-    assert graph_constant_index is not None
+    if graph_constant_index is None:
+        raise ValueError("Graph constant is missing its index")
     type_model = definition_type(definition, model)
     attrs = [
         gb.KeyValue(key="graph constant idx", value=graph_constant_index),

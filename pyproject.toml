@@ -42,7 +42,7 @@ Repository = "https://github.com/arm/spirv-adapter-model-explorer"
 [dependency-groups]
 dev = [
     "pyright==1.1.407",
-    "pytest==9.0.1",
+    "pytest==9.0.3",
     "pytest-timeout==2.4.0",
     "ruff==0.14.2",
 ]
@@ -51,7 +51,7 @@ coverage = [
 ]
 build = [
     "build==1.3.0",
-    "wheel==0.45.1",
+    "wheel==0.46.2",
     "scikit-build-core==0.11.6",
 ]
 
@@ -79,7 +79,7 @@ dependencies = [
     "cffi>=1.16",
     "cmake>=3.20",
     "ninja",
-    "pytest==9.0.1",
+    "pytest==9.0.3",
     "pytest-timeout==2.4.0",
     "scikit-build-core==0.11.6",
 ]

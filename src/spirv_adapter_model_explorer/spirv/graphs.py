@@ -166,8 +166,10 @@ def _data_graph_operation_from_instruction(
     grammar: SpirvGrammar,
     extended_instruction_imports: dict[Id, ExtInstImport],
 ) -> DataGraphOperation:
-    assert inst.result_id is not None
-    assert inst.result_type_id is not None
+    if inst.result_id is None:
+        raise ValueError("Data graph operation is missing a result ID")
+    if inst.result_type_id is None:
+        raise ValueError("Data graph operation is missing a result type ID")
 
     if inst.opname == "OpExtInst" and len(inst.operands) >= 4:
         ext_inst_set_id = inst.operands[2].ref_id
